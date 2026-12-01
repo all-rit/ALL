@@ -1,5 +1,4 @@
 import React from "react";
-import { navigate } from "@reach/router";
 import { Chat } from "../components/Chat";
 import TeammateVideo from "../components/TeammateVideo";
 import { ExerciseService } from "../../../../services/lab16/ExerciseService";
@@ -9,27 +8,33 @@ import { useContext } from "react";
 import { Link } from "@reach/router";
 
 const ChatRoom = () => {
-  const {state} = useMainStateContext();
-  const {teammateId} = useContext(ExerciseStateContext);
+  const { state } = useMainStateContext();
+  const { teammateId } = useContext(ExerciseStateContext);
 
-  const teammateMessages = [ "THAT IS A FAKE IMAGE. I NEVER DID THAT !!",
-    (
-      <>
-      <p>I found how they managed to make the deepfake so easily... try it out. I'll send a link.</p>
-      <strong><u><Link to="/Lab16/Exercise/DeepfakeGenerator"> ALL DeepfakeGenerator</Link></u></strong>
-      </>
-    )
-
-  ]
+  const teammateMessages = [
+    "THAT IS A FAKE IMAGE. I NEVER DID THAT !!",
+    <>
+      <p>
+        I found how they managed to make the deepfake so easily... try it out.
+        I&apos;ll send a link.
+      </p>
+      <strong>
+        <u>
+          <Link to="/Lab16/Exercise/DeepfakeGenerator">
+            {" "}
+            ALL DeepfakeGenerator
+          </Link>
+        </u>
+      </strong>
+    </>,
+  ];
 
   const onSubmit = async (reply) => {
-      await ExerciseService.postChatReply(
-        {
-          userid: state.main.user.userid, 
-          reply: reply,
-          page: 1,
-        }
-      );          
+    await ExerciseService.postChatReply({
+      userid: state.main.user.userid,
+      reply: reply,
+      page: 1,
+    });
   };
 
   const contentSizing =
@@ -49,13 +54,13 @@ const ChatRoom = () => {
 
               <div className="tw-flex-1 tw-w-[100%]">
                 <Chat
-                endConversation={onSubmit}
-                height="100%"
-                width="100%"
-                teammateMessages={teammateMessages}
-              />
+                  endConversation={onSubmit}
+                  height="100%"
+                  width="100%"
+                  teammateMessages={teammateMessages}
+                />
               </div>
-              
+
               {/* </div> */}
             </div>
           </div>

@@ -8,22 +8,20 @@ import ExerciseStateContext from "../Lab16Context";
 import { useContext } from "react";
 
 const ChatRoom = () => {
-  const {state} = useMainStateContext();
-  const {teammateId} = useContext(ExerciseStateContext);
+  const { state } = useMainStateContext();
+  const { teammateId } = useContext(ExerciseStateContext);
 
   const teammateMessages = ["How was your experience with deepfakes"];
 
   const onSubmit = async (reply) => {
-      await ExerciseService.postChatReply(
-        {
-          userid: state.main.user.userid, 
-          reply: reply,
-          page: 2,
-        }
-      );
-      setTimeout(() => {
-        navigate("/Lab16/Exercise/Conclusion");
-      }, 1000);
+    await ExerciseService.postChatReply({
+      userid: state.main.user.userid,
+      reply: reply,
+      page: 2,
+    });
+    setTimeout(() => {
+      navigate("/Lab16/Exercise/Conclusion");
+    }, 1000);
   };
 
   const contentSizing =
@@ -43,13 +41,13 @@ const ChatRoom = () => {
 
               <div className="tw-flex-1 tw-w-[100%]">
                 <Chat
-                endConversation={onSubmit}
-                height="100%"
-                width="100%"
-                teammateMessages={teammateMessages}
-              />
+                  endConversation={onSubmit}
+                  height="100%"
+                  width="100%"
+                  teammateMessages={teammateMessages}
+                />
               </div>
-              
+
               {/* </div> */}
             </div>
           </div>

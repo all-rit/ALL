@@ -6,33 +6,31 @@ export const Chat = (props) => {
   const { endConversation, height, width, teammateMessages } = props;
   const [teammateMessage, setTeammateMessage] = useState(teammateMessages);
   const [reply, setReply] = useState("");
-  const [showReply, setShowReply] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [time, setTime] = useState(new Date());
-  const [messages,setMessages] = useState([])
+  const [messages, setMessages] = useState([]);
 
-  useEffect(()=>{
+  useEffect(() => {
     //read first message then slice it off
-    let startMessage = teammateMessage[0]
-    setMessages([{ sender: 'teammate', text: startMessage }]);
-    setTeammateMessage(teammateMessages.slice(1)) 
-  },[])
+    let startMessage = teammateMessage[0];
+    setMessages([{ sender: "teammate", text: startMessage }]);
+    setTeammateMessage(teammateMessages.slice(1));
+  }, []);
 
   const onHandle = async (e) => {
     e.preventDefault();
     //add user reply to messages array
-    if (inputValue.trim() === '') return;
-    
-    setReply(inputValue)
-    const newMessage = { sender: 'username', text: inputValue };
+    if (inputValue.trim() === "") return;
+
+    setReply(inputValue);
+    const newMessage = { sender: "username", text: inputValue };
     setMessages((prevMessages) => [...prevMessages, newMessage]); //don't overwrite teammate message
-    setInputValue("") //clear input after sending
+    setInputValue(""); //clear input after sending
 
     //teammate Reply
-    
-    handleNextMessage()
-    setShowReply(false);
+
+    handleNextMessage();
   };
 
   useEffect(() => {
@@ -42,32 +40,30 @@ export const Chat = (props) => {
     return () => clearInterval(timer);
   }, []);
 
-  const handleNextMessage =  () => {
-    if (teammateMessage.length >= 1){
-      let nextMessage = teammateMessage[0]
-      setTeammateMessage(teammateMessage.slice(1))
+  const handleNextMessage = () => {
+    if (teammateMessage.length >= 1) {
+      let nextMessage = teammateMessage[0];
+      setTeammateMessage(teammateMessage.slice(1));
       setTimeout(() => {
         const teammateReply = {
-          sender: 'teammate',
-          text: nextMessage
+          sender: "teammate",
+          text: nextMessage,
         };
         setMessages((prevMessages) => [...prevMessages, teammateReply]);
       }, 1000);
-  
-    };
-  }
-
-  useEffect(()=>{
-      const func = async () =>{
-        if (teammateMessage.length <1 && reply ){ //check message length
-            setIsDisabled(true) //stop user from replying again
-          await endConversation(reply)
-      }
     }
-    func()
-  },[teammateMessage, reply]) //run it again when reply is changed
+  };
 
-
+  useEffect(() => {
+    const func = async () => {
+      if (teammateMessage.length < 1 && reply) {
+        //check message length
+        setIsDisabled(true); //stop user from replying again
+        await endConversation(reply);
+      }
+    };
+    func();
+  }, [teammateMessage, reply]); //run it again when reply is changed
 
   const actualTime = time.toLocaleTimeString([], {
     hour: "2-digit",

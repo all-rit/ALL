@@ -1,53 +1,56 @@
-import React, { useEffect, useState,useContext } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import TeammateVideo from "../components/TeammateVideo";
 import { navigate } from "@reach/router";
 import ExerciseStateContext from "../Lab16Context";
 import GuessTheFlag from "../components/GuessTheFlag";
 
 const Game = () => {
-  const status ='game'
-  const {teammateId} = useContext(ExerciseStateContext);
+  const status = "game";
+  const { teammateId } = useContext(ExerciseStateContext);
 
-  const contentSizing = "tw-border tw-rounded-xl tw-w-[46vw] tw-h-[39vw] tw-h-[40vw] xxl:tw-h-[600px] xxl:tw-w-[800px]";
+  const contentSizing =
+    "tw-border tw-rounded-xl tw-w-[46vw] tw-h-[39vw] tw-h-[40vw] xxl:tw-h-[600px] xxl:tw-w-[800px]";
 
   const [seconds, setSeconds] = useState(60);
 
   //When page loads timer starts that counts down from 60->0
   useEffect(() => {
-      const timer = setInterval(() => {
-        setSeconds((prevSeconds) => {
-          if (prevSeconds <= 1) {
-            clearInterval(timer);
-            return 0;
-          }
+    const timer = setInterval(() => {
+      setSeconds((prevSeconds) => {
+        if (prevSeconds <= 1) {
+          clearInterval(timer);
+          return 0;
+        }
 
-          return prevSeconds - 1;
-        });
-      }, 1000);
-      return () => clearInterval(timer);
+        return prevSeconds - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
   }, []);
 
-
-  useEffect(()=>{
-    if (seconds == 0){
-       navigate("/Lab16/Exercise/ScorePage");
+  useEffect(() => {
+    if (seconds == 0) {
+      navigate("/Lab16/Exercise/ScorePage");
     }
-  })
+  });
 
   return (
     //flex container used to center game vertically, dimensions are slightly different than content sizing for scaling purposes
     <div>
       <div
-        className={contentSizing + "tw-flex tw-justify-center tw-items-center tw-relative"}
+        className={
+          contentSizing +
+          "tw-flex tw-justify-center tw-items-center tw-relative"
+        }
       >
-          <GuessTheFlag/>
-        
+        <GuessTheFlag />
+
         {/*Not sure if tailwind can support custom styling so "timerFont" is in a css file */}
         <div className="tw-flex tw-justify-center tw-w-[100%] tw-absolute tw-top-5 tw-text-black timerFont">
           <div>{seconds}</div>
         </div>
       </div>
-          <TeammateVideo teammateId={teammateId} status={status} />
+      <TeammateVideo teammateId={teammateId} status={status} />
     </div>
   );
 };

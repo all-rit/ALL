@@ -31,34 +31,34 @@ const Main = () => {
   //store user-chosen team name
   const [teamName, setTeamName] = useState("");
   const [location, setLocation] = useState("");
-  const [gameScore,setGameScore] = useState(0)
+  const [gameScore, setGameScore] = useState(0);
 
   return (
     <div className="bottomSpace tw-overflow-y-scroll tw-p-6">
       <ExerciseStateContext.Provider
-      value={{
-        exerciseState,
-        setExerciseState,
-        teammateId,
-        setTeammateID,
-        teamName,
-        setTeamName,
-        location,
-        setLocation,
-        gameScore,
-        setGameScore
-      }}
+        value={{
+          exerciseState,
+          setExerciseState,
+          teammateId,
+          setTeammateID,
+          teamName,
+          setTeamName,
+          location,
+          setLocation,
+          gameScore,
+          setGameScore,
+        }}
       >
         <Router className="app">
           <ExerciseIntro default path="/" />
-          <GameRegistration path="/GameRegistration"/>
-          <MeetTeammate path="/MeetTeammate"/>
+          <GameRegistration path="/GameRegistration" />
+          <MeetTeammate path="/MeetTeammate" />
           <Game path="/Game" />
-          <ScorePage path="/ScorePage"/>
-          <TeammateDeepfake path="/TeammateDeepfake"/>
+          <ScorePage path="/ScorePage" />
+          <TeammateDeepfake path="/TeammateDeepfake" />
           <ChatRoom path="/ChatRoom" />
-          <DeepfakeGenerator path="/DeepfakeGenerator"/>
-          <ChatRoom2 path="/ChatRoom2"/>
+          <DeepfakeGenerator path="/DeepfakeGenerator" />
+          <ChatRoom2 path="/ChatRoom2" />
           <Conclusion path="/Conclusion" />
         </Router>
       </ExerciseStateContext.Provider>

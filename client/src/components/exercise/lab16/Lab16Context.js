@@ -1,4 +1,4 @@
-import { createContext,  } from "react";
+import { createContext } from "react";
 
 const ExerciseStateContext = createContext({
   exerciseState: "",
@@ -10,8 +10,8 @@ const ExerciseStateContext = createContext({
   setTeamName: () => {},
   location: "",
   setLocation: () => {},
-  gameScore:0,
-  setGameScore: () => {}
+  gameScore: 0,
+  setGameScore: () => {},
 });
 
-export default ExerciseStateContext
+export default ExerciseStateContext;

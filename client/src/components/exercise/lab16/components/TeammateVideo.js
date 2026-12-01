@@ -1,4 +1,4 @@
-import React, { useEffect, useState,useContext } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import {
   videoPaths,
   groupVideoPaths,
@@ -12,9 +12,9 @@ import ExerciseStateContext from "../Lab16Context";
 const TeammateVideo = (props) => {
   const { teammateId, status } = props;
   const [videoSrc, setVideoSrc] = useState("");
-  const {location} = useContext(ExerciseStateContext);
+  const { location } = useContext(ExerciseStateContext);
 
-  console.log(status)
+  console.log(status);
 
   useEffect(() => {
     if (teammateId === null) return;
@@ -27,7 +27,9 @@ const TeammateVideo = (props) => {
       //only get expression videos(teammate deepfake)
       const teammateReactionVideos =
         groupVideoPaths[teammateId] || groupVideoPaths[0];
-      setVideoSrc(teammateReactionVideos["expression"] || teammateReactionVideos.A);
+      setVideoSrc(
+        teammateReactionVideos["expression"] || teammateReactionVideos.A,
+      );
     } else if (status == "warningmodal") {
       setVideoSrc("");
     } else if (status == "chatroom") {
@@ -60,12 +62,7 @@ const TeammateVideo = (props) => {
 
         {status === "chatroom" && (
           <div>
-            {
-              <DisplayDeepFake
-                teammateId={teammateId}
-                isChatRoom={true}
-              />
-            }
+            {<DisplayDeepFake teammateId={teammateId} isChatRoom={true} />}
           </div>
         )}
       </div>
