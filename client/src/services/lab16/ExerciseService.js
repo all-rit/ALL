@@ -65,6 +65,7 @@ const ExerciseService = {
       const body = {
         userID: data.userid,
         reply: data.reply,
+        page: data.page,
       };
       const response = await API.postWithBody(endpoints.SAVE_CHAT, body);
       return response.status;
