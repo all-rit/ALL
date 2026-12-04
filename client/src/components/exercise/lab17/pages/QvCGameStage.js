@@ -265,7 +265,7 @@ const QvCGameStage = ({ stageTasks = STAGE_1_TASKS }) => {
             }}
             style={{
               // moving her to the position she needs to be in
-              transform: `translate3d(${avatarPos.x}px, ${avatarPos.y}px, 0)`,
+              transform: `translate(${avatarPos.x}px, ${avatarPos.y}px)`,
             }}
             // allie is anchored to the top left of the taskBoxRef and she can pass through
             // boxes in the event they are in her way
