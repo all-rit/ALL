@@ -1,21 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import TeammateVideo from "../components/TeammateVideo";
-import DisplayDeepFake from "../components/DisplayDeepfake";
-import ScorePage from "../components/ScorePage";
-import { TEAMMATE_INFO } from "src/constants/lab16";
-import { ExerciseService } from "../../../../services/lab16/ExerciseService";
-import useMainStateContext from "src/reducers/MainContext";
-import TicTacToeGame from "../components/TicTacToeGame";
+import { navigate } from "@reach/router";
+import ExerciseStateContext from "../Lab16Context";
+import GuessTheFlag from "../components/GuessTheFlag";
 
 const Game = () => {
-  const [status, setStatus] = useState("game");
-  const { state } = useMainStateContext();
+  const status = "game";
+  const { teammateId } = useContext(ExerciseStateContext);
+
   const contentSizing =
     "tw-border tw-rounded-xl tw-w-[46vw] tw-h-[39vw] tw-h-[40vw] xxl:tw-h-[600px] xxl:tw-w-[800px]";
 
   const [seconds, setSeconds] = useState(60);
-
-  const [teammateId, setTeammateId] = useState(1);
 
   //When page loads timer starts that counts down from 60->0
   useEffect(() => {
@@ -23,7 +19,6 @@ const Game = () => {
       setSeconds((prevSeconds) => {
         if (prevSeconds <= 1) {
           clearInterval(timer);
-          setStatus("scorePage");
           return 0;
         }
 
@@ -34,26 +29,10 @@ const Game = () => {
   }, []);
 
   useEffect(() => {
-    const id = Math.floor(Math.random() * 4);
-    setTeammateId(id);
-
-    const teammateInfo = TEAMMATE_INFO[id];
-    console.log(teammateInfo);
-
-    async function saveTeammateInfo() {
-      try {
-        const resp = await ExerciseService.saveTeammate({
-          userID: state.main.user.userid,
-          teammateInfo: teammateInfo,
-        });
-        console.log(resp);
-      } catch (err) {
-        console.log(err);
-      }
+    if (seconds == 0) {
+      navigate("/Lab16/Exercise/ScorePage");
     }
-
-    saveTeammateInfo();
-  }, []);
+  });
 
   return (
     //flex container used to center game vertically, dimensions are slightly different than content sizing for scaling purposes
@@ -61,40 +40,17 @@ const Game = () => {
       <div
         className={
           contentSizing +
-          (status == "game"
-            ? "tw-flex tw-justify-center tw-items-center tw-relative tw-bg-[blue]"
-            : "tw-pt-[7rem]")
+          "tw-flex tw-justify-center tw-items-center tw-relative"
         }
       >
-        {status == "game" && <TicTacToeGame className={contentSizing} />}
-
-        {status == "scorePage" && (
-          <ScorePage
-            onClick={() => setStatus("deepfakePage")}
-            className={contentSizing}
-          />
-        )}
-
-        {(status === "deepfakePage" || status === "deepfakeVideo") && (
-          <div className="tw-w-full tw-h-full tw-flex tw-flex-col tw-items-center tw-justify-center">
-            {
-              <DisplayDeepFake
-                teammateId={teammateId}
-                toggleAction={() => setStatus("deepfakeVideo")}
-                isChatRoom={false}
-              />
-            }
-          </div>
-        )}
+        <GuessTheFlag />
 
         {/*Not sure if tailwind can support custom styling so "timerFont" is in a css file */}
-        <div className="tw-flex tw-justify-center tw-w-[100%] tw-absolute tw-top-5 tw-text-white timerFont">
+        <div className="tw-flex tw-justify-center tw-w-[100%] tw-absolute tw-top-5 tw-text-black timerFont">
           <div>{seconds}</div>
         </div>
       </div>
-      {status !== "deepfakePage" && (
-        <TeammateVideo teammateId={teammateId} status={status} />
-      )}
+      <TeammateVideo teammateId={teammateId} status={status} />
     </div>
   );
 };
