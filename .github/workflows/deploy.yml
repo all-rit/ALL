@@ -65,7 +65,7 @@ jobs:
       - run: |
           cd client
           export ${{ secrets.ENV_URL }}
-          export ${{ secrets.GA_TRACKING }}
+          export ${{ secrets.VITE_GA_TRACKING_ID }}
           export ${{ secrets.LINT_DISABLE }}
           if [ -z "$VITE_SERVER_URL" ]; then
             echo "::error::VITE_SERVER_URL is not set after exporting secrets.ENV_URL. Vite only reads VITE_-prefixed vars (not REACT_APP_*) — update the ENV_URL secret to define VITE_SERVER_URL=..." >&2
