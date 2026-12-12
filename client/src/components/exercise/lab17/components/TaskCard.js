@@ -14,6 +14,7 @@ import ExerciseStateContext from "../Lab17Context";
 import useTaskRepairService from "../hooks/useTaskRepairService";
 import TaskRepairImplementation from "../pages/repairs/TaskRepairImplementation";
 import ToggleTip from "./ToggleTip";
+import ScoreHandler from "./ScoreHandler";
 
 const DEFAULT_TASK_STATE = { completed: false };
 
@@ -21,6 +22,8 @@ const TaskCard = ({
   id,
   title = "Task",
   description = "",
+  points = 0,
+  category = "",
   correctChoice = "",
   icon,
   buttonText = "Repair",
@@ -39,6 +42,7 @@ const TaskCard = ({
   } = useContext(ExerciseStateContext) || {};
   const { state } = useMainStateContext();
   const user = state?.main?.user;
+  const scoreHandler = ScoreHandler;
 
   const triggerRef = useRef(null);
 
@@ -57,7 +61,9 @@ const TaskCard = ({
       id,
       title,
       description,
+      category,
       correctChoice,
+      points,
       ...taskState,
     };
 
@@ -77,11 +83,15 @@ const TaskCard = ({
       ...prev,
       [id]: {
         ...(prev?.[id] || taskState),
+        id,
+        points,
         completed: true,
         userChoice,
-        isCorrect,
+        isCorrect: userChoice == correctChoice,
+        //ansChanged: prev?.[id].userchoice == userChoice,
       },
     }));
+    console.log(tasks);
   };
 
   const defaultInputs = getTaskRepairInputData(correctChoice, id);
