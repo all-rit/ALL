@@ -7,6 +7,7 @@ import ExerciseStateContext from "./Lab17Context";
 import ExerciseIntro from "./pages/ExerciseIntro";
 import QvCGameStage from "./pages/QvCGameStage";
 import Conclusion from "./pages/Conclusion";
+import ResultsPage from "./pages/ResultsPage";
 
 const Main = () => {
   const [exerciseState, setExerciseState] = useState(
@@ -39,6 +40,7 @@ const Main = () => {
           <QvCGameStage path="/QvCGameStage/stage2" stageNum = {2} stageTasks={STAGE_2_TASKS} />
           <QvCGameStage path="/QvCGameStage/stage3" stageNum = {3} stageTasks={STAGE_3_TASKS} />
           <Conclusion path="/Conclusion" />
+          <ResultsPage path="/ResultsPage" />
         </Router>
       </ExerciseStateContext.Provider>
     </div>

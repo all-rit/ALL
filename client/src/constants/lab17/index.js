@@ -1,3 +1,5 @@
+import React from "react";
+
 const LAB_ID = 17;
 const EXERCISE_PATH = "/Lab17/Exercise";
 
@@ -8,6 +10,14 @@ const EXERCISE_STATES = {
   EXERCISE_SELECTION_DEFAULT,
   MODEL_REPAIR,
 };
+
+/** For descrptions to include bold and underlined words, make the description this format instead:
+ * description: (
+ *  <>
+ *    Description here, <span className="tw-highlight">highlight</span> and <span className="tw-font-bold">bolded</span> text here.
+ *  </>
+ * )
+ */
 
 const STAGE_1_TASKS = [
   {
