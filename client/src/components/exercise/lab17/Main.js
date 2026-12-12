@@ -40,7 +40,9 @@ const Main = () => {
           <QvCGameStage path="/QvCGameStage/stage2" stageNum = {2} stageTasks={STAGE_2_TASKS} />
           <QvCGameStage path="/QvCGameStage/stage3" stageNum = {3} stageTasks={STAGE_3_TASKS} />
           <Conclusion path="/Conclusion" />
-          <ResultsPage path="/ResultsPage" />
+          <ResultsPage path="/ResultsPage/stage1" stageNum={1}/>
+          <ResultsPage path="/ResultsPage/stage2" stageNum={2}/>
+          <ResultsPage path="/ResultsPage/stage3" stageNum={3}/>
         </Router>
       </ExerciseStateContext.Provider>
     </div>

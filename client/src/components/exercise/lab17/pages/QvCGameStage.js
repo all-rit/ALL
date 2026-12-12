@@ -172,7 +172,7 @@ const QvCGameStage = ({ stageTasks, stageNum }) => {
     } catch (error) {
       console.error(error);
     }
-    navigate("/Lab17/Exercise/ResultsPage");
+    navigate(`/Lab17/Exercise/ResultsPage/stage${stageNum}`);
   };
 
   return (

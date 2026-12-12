@@ -7,12 +7,16 @@ import { useEffect } from "react";
 import { EXERCISE_PLAYING } from "src/constants/index";
 import { ExerciseService } from "../../../../services/lab17/ExerciseService";
 
-const ResultsPage = () => {
+const ResultsPage = ({stageNum}) => {
   // number line for the number of points the user has, and the highest they could've gotten
 
   const handleContinue = () => {
-    startExercise();
-    navigate("/Lab17/Exercise/QvCGameStage");
+    // startExercise();
+    if(stageNum != 3){
+      navigate(`/Lab17/Exercise/QvCGameStage/stage${stageNum+1}`);
+    } else {
+      navigate(`/Lab17/Exercise/Conclusion`);
+    }
   };
 
   return (
