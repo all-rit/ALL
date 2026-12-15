@@ -15,6 +15,7 @@ import TeammateDeepfake from "./pages/TeammateDeepfake";
 import DeepfakeGenerator from "./pages/DeepfakeGenerator";
 import GameRegistration from "./pages/GameRegistration";
 import MeetTeammate from "./pages/MeetTeammate";
+import DeepfakeGeneratorAbout from "./pages/DeepfakeGeneratorAbout";
 
 /**
  * Main(): is the routing component for managing the lab exercise progression,
@@ -57,6 +58,7 @@ const Main = () => {
           <ScorePage path="/ScorePage" />
           <TeammateDeepfake path="/TeammateDeepfake" />
           <ChatRoom path="/ChatRoom" />
+          <DeepfakeGeneratorAbout path="/DeepfakeGeneratorAbout" />
           <DeepfakeGenerator path="/DeepfakeGenerator" />
           <ChatRoom2 path="/ChatRoom2" />
           <Conclusion path="/Conclusion" />
