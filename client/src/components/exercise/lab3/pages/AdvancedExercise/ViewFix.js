@@ -21,7 +21,7 @@ class ViewFix extends Component {
   static navOnClick() {
     const name = "ViewFix";
     PageService.createPage(name, this.state.secondsElapsed, LAB_ID);
-    navigate("/Lab3/Exercise/ProblemFix");
+    navigate("/Lab3/Exercise/AdvancedExerciseConclusion");
   }
 
   componentDidMount() {
