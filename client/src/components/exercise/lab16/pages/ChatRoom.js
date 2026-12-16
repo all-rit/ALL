@@ -20,9 +20,9 @@ const ChatRoom = () => {
       </p>
       <strong>
         <u>
-          <Link to="/Lab16/Exercise/DeepfakeGenerator">
+          <Link to="/Lab16/Exercise/DeepfakeGeneratorAbout" className="tw-text-labBlue">
             {" "}
-            ALL DeepfakeGenerator
+            ALL Deepfake Generator
           </Link>
         </u>
       </strong>
