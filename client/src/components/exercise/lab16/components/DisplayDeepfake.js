@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { imagesPath } from "src/constants/lab16/DeepfakeImages";
 import PropTypes from "prop-types";
 // import { navigate } from "@reach/router";
+import alert from "../../../../assets/images/lab16/alert.svg"
+
 
 const DisplayDeepFake = (props) => {
   const { teammateId, isChatRoom, handleNavigation } = props;
@@ -22,7 +24,7 @@ const DisplayDeepFake = (props) => {
               </p>
               <img
                 className="tw-w-5 tw-h-5 tw-object-contain"
-                src="/src/assets/images/lab16/alert.svg"
+                src={alert}
                 alt="alert icon"
               />
             </div>
@@ -46,7 +48,7 @@ const DisplayDeepFake = (props) => {
                     </h3>
                     <img
                       className="tw-w-12 tw-h-12 tw-object-contain"
-                      src="/src/assets/images/lab16/alert.svg"
+                      src={alert}
                       alt="alert icon"
                     />
                   </div>
