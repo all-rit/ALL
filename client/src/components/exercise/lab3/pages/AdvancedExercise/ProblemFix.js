@@ -179,7 +179,6 @@ class ProblemFix extends Component {
         aria1: this.state.textValue,
         aria2: this.state.textValue1,
       };
-      navigate("/Lab3/Exercise/ViewFix");
     } else if (this.state.textValue === "" || this.state.textValue1 === "") {
       this.setState({ open: true });
     } else {
