@@ -31,7 +31,7 @@ const creaturePaths = {
   guineapig: guineapig,
   horse: horse,
   koala: koala,
-  mouse: koala,
+  mouse: mouse,
   owl: owl,
   panda: panda,
   rabbit: rabbit,
