@@ -252,9 +252,7 @@ class ProblemFix extends Component {
         <br />
         <form onSubmit={this.handleSubmit} noValidate autoComplete={"off"}>
           <div
-            className={
-              "tw-bg-secondary-gray tw-rounded-lg tw-min-h-[10rem] tw-p-6"
-            }
+            className={"tw-bg-[#333333] tw-rounded-lg tw-min-h-[10rem] tw-p-6"}
           >
             <CodeLine>
               <CommentText>&#47;&#47; Aria Label for the Ok Button</CommentText>
@@ -263,7 +261,7 @@ class ProblemFix extends Component {
               <HTMLTag>&#60;button aria-label="</HTMLTag>
               <input
                 className={
-                  "tw-bg-secondary-gray tw-rounded-md tw-text-primary-yellow code_editor code_editor__input"
+                  "tw-bg-secondary-black tw-rounded-md tw-text-[#9e8634] code_editor code_editor__input"
                 }
                 type={"text"}
                 value={this.state.textValue}
@@ -283,7 +281,7 @@ class ProblemFix extends Component {
               <HTMLTag>&#60;button aria-label="</HTMLTag>
               <input
                 className={
-                  "tw-bg-secondary-gray tw-rounded-md tw-text-primary-yellow"
+                  "tw-bg-secondary-black tw-rounded-md tw-text-[#9e8634]"
                 }
                 type={"text"}
                 value={this.state.textValue1}
