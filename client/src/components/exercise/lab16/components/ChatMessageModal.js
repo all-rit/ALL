@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { Modal, ModalBody, ModalHeader, ModalFooter, Button } from "reactstrap";
 import PropTypes from "prop-types";
+import message from "../../../../assets/images/lab16/message.svg"
+
 
 const ChatMessageModal = (props) => {
   const { handleNavigation } = props;
@@ -17,7 +19,7 @@ const ChatMessageModal = (props) => {
         <ModalHeader className="tw-justify-center">
           <img
             className="tw-w-20 tw-object-contain"
-            src="/src/assets/images/lab16/message.svg"
+            src={message}
             alt="alert icon"
           />
         </ModalHeader>

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Modal, ModalBody, ModalHeader, ModalFooter, Button } from "reactstrap";
 import { navigate } from "@reach/router";
+import alert from "../../../../assets/images/lab16/alert.svg"
 
 const WarningModal = () => {
   const [modal, setModal] = useState(true);
@@ -16,7 +17,7 @@ const WarningModal = () => {
           {/* Tournament Alert */}
           <img
             className="tw-w-12 tw-h-12 tw-object-contain"
-            src="/src/assets/images/lab16/alert.svg"
+            src={alert}
             alt="alert icon"
           />
         </ModalHeader>
